@@ -25,9 +25,19 @@ venue:
 author:
 - ins: T. Haynes
   name: Thomas Haynes
-  organization: Hammerspace
   email: loghyr@gmail.com
+  org: Hammerspace
 normative:
+  I-D.haynes-nfsv4-flexfiles-v2:
+    title: Parallel NFS (pNFS) Flexible File Layout Version 2
+    author:
+    - ins: T. Haynes
+      name: Thomas Haynes
+    seriesinfo:
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
+    display: BASE
   I-D.haynes-nfsv4-flexfiles-v2-chunks:
     title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
       Type
@@ -36,8 +46,8 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-chunks
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
     display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
     title: Encoding Framework and Registry for the Flexible File Version 2 Layout
@@ -47,19 +57,9 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-encoding-registry
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
     display: ENCODINGS
-  I-D.haynes-nfsv4-flexfiles-v2-layout:
-    title: The Flexible File Version 2 Layout Type
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-layout-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-layout
-    display: LAYOUT
   I-D.haynes-nfsv4-flexfiles-v2-replicated:
     title: REPLICATED Encoding for the Flexible File Version 2 Layout Type
     author:
@@ -67,8 +67,8 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-replicated-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-replicated
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-replicated-00
     display: REPLICATED
   RFC1813: null
   RFC8881: null
@@ -81,8 +81,8 @@ informative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-requirements-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-requirements
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-requirements-00
     display: REQUIREMENTS
   RFC8435: null
 submissiontype: IETF
@@ -106,7 +106,7 @@ Parallel NFS (pNFS) separates file metadata management from data
 access on storage devices. This document specifies the PASSTHROUGH encoding for the Flexible File Version 2 Layout Type.
 
 The layout and device addressing are specified in
-{{I-D.haynes-nfsv4-flexfiles-v2-layout}}. The ordinary NFS data-access
+{{I-D.haynes-nfsv4-flexfiles-v2}}. The ordinary NFS data-access
 profile is specified in {{Section 7.2.7 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}.
 That profile does not require CHUNK operations for PASSTHROUGH.
 
@@ -152,7 +152,7 @@ PASSTHROUGH does NOT provide:
 
 PASSTHROUGH is RECOMMENDED for the assimilation, migration, and
 heterogeneous-mirror use cases described in
-{{Section 6.1.1 of I-D.haynes-nfsv4-flexfiles-v2-layout}}.  New deployments that do not
+{{Section 6.1.1 of I-D.haynes-nfsv4-flexfiles-v2}}.  New deployments that do not
 need a flexible file v1 layout on-ramp SHOULD use FFV2_ENCODING_REPLICATED for
 the integrity guarantees described in
 {{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-replicated}}.
@@ -160,7 +160,7 @@ the integrity guarantees described in
 # Security Considerations
 
 PASSTHROUGH has no chunk checksum or chunk envelope. The transport
-security, coupling, and access-control requirements in {{I-D.haynes-nfsv4-flexfiles-v2-layout}}
+security, coupling, and access-control requirements in {{I-D.haynes-nfsv4-flexfiles-v2}}
 apply to its ordinary READ, WRITE, and COMMIT operations. Replica
 selection does not authenticate a writer or establish the integrity
 of a replica's bytes.
